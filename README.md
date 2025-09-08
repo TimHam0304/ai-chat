@@ -44,18 +44,18 @@ This uses the smallest 1.5b parameter model and should be able to run on weaker 
 
 #### English + dark mode
 
-![image info](./repo-images/image1.png)
+![image info](./repo-images/Image1.png)
 
 #### german + light mode
 
-![image info](./repo-images/image2.png)
+![image info](./repo-images/Image2.png)
 
 ### Landing Page
 
 #### german + light mode landing page
 
-![image info](./repo-images/image3.png)
+![image info](./repo-images/Image3.png)
 
 #### english + dark mode landing page
 
-![image info](./repo-images/image4.png)
+![image info](./repo-images/Image4.png)
