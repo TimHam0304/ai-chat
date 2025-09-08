@@ -27,6 +27,8 @@ display modes.
 - The chat input behaves like from gemini and chatgpt
   - `SHIFT + ENER` = line break
   - `ENTER` = submit input
+- chat history selection in the sidebar is currently only updaing on manual refresh or page swap
+- knowledge cutoff of the models is summer 2024
 
 ## Notes about requirements
 
@@ -37,3 +39,23 @@ If you want to run this project just as a proof of concept (or on a weeker machi
 This uses the smallest 1.5b parameter model and should be able to run on weaker hardware. This will also decrease the quality of the answers
 
 ## Images from the web-app
+
+### Chat Page
+
+#### English + dark mode
+
+![image info](./repo-images/image1.png)
+
+#### german + light mode
+
+![image info](./repo-images/image2.png)
+
+### Landing Page
+
+#### german + light mode landing page
+
+![image info](./repo-images/image3.png)
+
+#### english + dark mode landing page
+
+![image info](./repo-images/image4.png)
