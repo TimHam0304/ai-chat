@@ -1,0 +1,66 @@
+http:
+  address: 0.0.0.0:5555
+  enabled: true
+  debug_endpoints: true
+
+input:
+  http_server:
+    path: /post
+    timeout: 60s
+    allowed_verbs:
+      - POST
+
+pipeline:
+  processors:
+    - branch:
+        request_map: root = this
+        processors:
+          - http:
+              url: "http://rest:3000/messages"
+              verb: POST
+              headers:
+                Content-Type: application/json
+                apikey: "${SUPABASE_ANON_KEY}"
+                Authorization: ${! metadata("Authorization") }
+              timeout: 10s
+              retry_period: 5s
+              retries: 3
+        result_map: root.messageDbSync = true
+    - branch:
+        request_map: |-
+          root = {
+               "model": "deepseek-r1:7b",
+               "messages": [{ "role": "user", "content": this.content }],
+               "stream": false
+          }
+        processors:
+          - http:
+              url: "http://ollama:8080/api/chat"
+              verb: POST
+              headers:
+                Content-Type: application/json
+              timeout: 60s
+              retries: 0
+        result_map: root.llmResponse = this
+    - branch:
+        request_map: |-
+          root = {
+               "conversation_id": this.conversation_id,
+               "think_duration": this.llmResponse.total_duration,
+               "content": this.llmResponse.message.content
+          }
+        processors:
+          - http:
+              url: "http://rest:3000/messages"
+              verb: POST
+              headers:
+                Content-Type: application/json
+                apikey: "${SUPABASE_ANON_KEY}"
+                Authorization: ${! metadata("Authorization") }
+              timeout: 10s
+              retry_period: 5s
+              retries: 3
+        result_map: root.llmDbSync = true
+
+output:
+  sync_response: {}

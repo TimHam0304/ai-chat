@@ -1,0 +1,34 @@
+{
+  "Home": {
+    "title": "Leg los"
+  },
+  "LoginSignupTab": {
+    "loginButton": "Login",
+    "signupButton": "Registrieren",
+    "loginText": "Melden Sie sich bei einem bestehenden Konto an.",
+    "password": "Passwort",
+    "registerText": "Erstelle ein neues Konto",
+    "username": "Nutzername"
+  },
+  "Components": {
+    "LightDarkSelector": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "Chat": {
+      "hello": "Hallo",
+      "askAnything": "Frag etwas...",
+      "aiWarning": "Die KI kann ungenaue Informationen über Personen, Orte oder Fakten liefern."
+    },
+    "Sidebar": {
+      "account": "Konto",
+      "profile": "Profil",
+      "settings": "Einstellungen",
+      "logout": "Ausloggen",
+      "language": "Sprache",
+      "newChat": "Neuer Chat",
+      "chats": "Chats"
+    }
+  }
+}
