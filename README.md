@@ -34,7 +34,8 @@ To set up the project, follow the installation steps in each directory:
 1. `/ollama-docker` - LLM setup
 2. `/bento-docker` - stream processor setup
 3. `/supabase-docker` - database and auth setup
-4. `/nextjs-frontend` - web frontend setup
+4. wait for the ollama container to finish downloading the model. The download progress can be seen via the console of the ollama container.
+5. `/nextjs-frontend` - web frontend setup
 
 ## Architecture Overview
 
