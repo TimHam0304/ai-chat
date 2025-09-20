@@ -12,7 +12,7 @@ based on the minimal Docker Compose setup for self-hosting Supabase from the [su
 
 4. run `docker compose up -d`
 
-5. supabase dashborad can now be found under: localhost:8000
+5. supabase dashboard can now be found under: localhost:8000
 
 6. for simplicity reason I kept the default pw and user
 
